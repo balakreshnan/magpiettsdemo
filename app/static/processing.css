@@ -1,0 +1,138 @@
+.voice-request-progress {
+  position: fixed;
+  z-index: 10000;
+  top: clamp(0.75rem, 4vh, 2.25rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(31rem, calc(100vw - 2rem));
+  padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 26%, transparent);
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high, #ece6f0) 94%, transparent);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -0.75rem) scale(0.98);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+
+.credential-preflight-only {
+  display: none !important;
+}
+
+.voice-request-progress.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.voice-request-progress__spinner {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 20%, transparent);
+  border-top-color: var(--md-sys-color-primary, #6750a4);
+  border-radius: 50%;
+  animation: voice-request-spin 800ms linear infinite;
+}
+
+.voice-request-progress__content {
+  min-width: 0;
+  flex: 1;
+}
+
+.voice-request-progress__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.55rem;
+}
+
+.voice-request-progress__label {
+  overflow: hidden;
+  font: 600 0.9rem/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voice-request-progress__time {
+  flex: 0 0 auto;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+  font: 600 0.78rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-request-progress__track {
+  position: relative;
+  height: 0.3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 18%, transparent);
+}
+
+.voice-request-progress__bar {
+  position: absolute;
+  inset-block: 0;
+  left: -38%;
+  width: 38%;
+  border-radius: inherit;
+  background: var(--md-sys-color-primary, #6750a4);
+  animation: voice-request-bar 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.voice-request-progress.is-complete .voice-request-progress__spinner {
+  border: 0;
+  background: var(--md-sys-color-primary, #6750a4);
+  animation: none;
+}
+
+.voice-request-progress.is-complete .voice-request-progress__spinner::after {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: var(--md-sys-color-on-primary, #fff);
+  content: "✓";
+  font-weight: 800;
+}
+
+.voice-request-progress.is-complete .voice-request-progress__bar {
+  left: 0;
+  width: 100%;
+  animation: none;
+}
+
+.voice-request-progress.is-error {
+  border-color: var(--md-sys-color-error, #b3261e);
+}
+
+.voice-request-progress.is-error .voice-request-progress__spinner,
+.voice-request-progress.is-error .voice-request-progress__bar {
+  border-top-color: var(--md-sys-color-error, #b3261e);
+  background: var(--md-sys-color-error, #b3261e);
+}
+
+@keyframes voice-request-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes voice-request-bar {
+  0% { left: -38%; }
+  55% { left: 54%; }
+  100% { left: 105%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-request-progress,
+  .voice-request-progress__spinner,
+  .voice-request-progress__bar {
+    animation-duration: 2.4s;
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,48 @@
+.magpie-persona-picker {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 12.5rem;
+  margin-block-start: 0.55rem;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font: 500 0.75rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.025rem;
+}
+
+.magpie-persona-label {
+  padding-inline: 0.25rem;
+  color: var(--md-sys-color-on-surface-variant, #49454f);
+}
+
+#magpie-persona-select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 2.4rem 0.6rem 0.9rem;
+  border: 1px solid var(--md-sys-color-outline, #79747e);
+  border-radius: 0.75rem;
+  outline: none;
+  background: var(--md-sys-color-surface-container-high, #ece6f0);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font: 500 0.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+#magpie-persona-select:hover {
+  background: var(--md-sys-color-surface-container-highest, #e6e0e9);
+}
+
+#magpie-persona-select:focus-visible {
+  border-color: var(--md-sys-color-primary, #6750a4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 22%, transparent);
+}
+
+@media (max-height: 760px) {
+  .magpie-persona-picker {
+    margin-block-start: 0.3rem;
+  }
+
+  #magpie-persona-select {
+    min-height: 2.6rem;
+    padding-block: 0.45rem;
+  }
+}

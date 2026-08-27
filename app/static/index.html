@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8ff">
+  <title>Nia · Magpie Voice</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Nia home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 13.4c1.8 0 1.8-5 3.6-5s1.8 8 3.6 8 1.8-11 3.6-11 1.8 7.9 3.6 7.9H20"/></svg>
+        </span>
+        <span><strong>Nia</strong><small>Powered by NVIDIA Magpie</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="api-state" id="apiState"><i></i><span>Connecting</span></span>
+        <label class="compact-select">
+          <span class="sr-only">Conversation language</span>
+          <select id="languageSelect" aria-label="Conversation language">
+            <option value="en-US">English</option>
+            <option value="es-US">Español</option>
+            <option value="fr-FR">Français</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="zh-CN">中文</option>
+            <option value="vi-VN">Tiếng Việt</option>
+            <option value="it-IT">Italiano</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ar-XA">العربية</option>
+            <option value="pt-BR">Português</option>
+            <option value="ko-KR">한국어</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </label>
+        <button class="icon-button" id="themeButton" aria-label="Toggle color theme" title="Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-button" id="settingsButton" aria-label="Open voice settings" title="Voice settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M14 5v4M4 17h2M10 17h10M6 15v4M4 12h5M13 12h7M9 10v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="surface knowledge-card">
+        <div class="card-heading">
+          <span class="heading-icon lavender">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+          </span>
+          <span><strong>Knowledge</strong><small>Ground the conversation</small></span>
+        </div>
+
+        <button class="upload-zone" id="uploadButton">
+          <input id="contentInput" type="file" accept=".txt,.md,.pdf,.docx,.csv,.json" multiple hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+          <strong>Add reference</strong>
+          <span>PDF, DOCX or text · 10 MB</span>
+        </button>
+
+        <div class="knowledge-empty" id="knowledgeEmpty">
+          <span class="sparkle">✦</span>
+          <p>No reference attached</p>
+          <small>I’ll answer from general knowledge.</small>
+        </div>
+        <div class="file-stack" id="fileStack" aria-live="polite"></div>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><strong>Session-scoped</strong><small>Only relevant passages are sent for an answer.</small></span>
+        </div>
+      </aside>
+
+      <section class="voice-stage" aria-labelledby="voiceTitle">
+        <div class="eyebrow" id="modeLabel"><i></i> Ready for a conversation</div>
+        <h1 id="voiceTitle">What’s on your mind?</h1>
+        <p class="stage-copy" id="stageCopy">Tap the voice to start. I’ll listen, think, and answer out loud.</p>
+
+        <button class="voice-orb" id="voiceOrb" aria-label="Start listening" aria-pressed="false">
+          <span class="orb-halo halo-one"></span>
+          <span class="orb-halo halo-two"></span>
+          <span class="orb-core">
+            <svg class="mic-icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+            <span class="wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </span>
+        </button>
+
+        <div class="live-caption" id="liveCaption" aria-live="polite">Tap to speak</div>
+
+        <div class="transport" aria-label="Voice controls">
+          <button class="control-button" id="muteMicButton" disabled>
+            <svg class="mic-on" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            <svg class="mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 5.12 2.12M15 9V6a3 3 0 0 0-5.12-2.12M5 11a7 7 0 0 0 11.27 5.54M19 11a7 7 0 0 1-.5 2.6M12 18v3"/></svg>
+            <span>Mute mic</span>
+          </button>
+          <button class="control-button danger" id="stopButton" disabled>
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            <span>Stop</span>
+          </button>
+          <button class="control-button" id="muteAudioButton" disabled>
+            <svg class="volume-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <svg class="volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+            <span>Mute voice</span>
+          </button>
+        </div>
+
+        <div class="support-note" id="supportNote">
+          <svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v4M12 16h.01"/></svg>
+          Voice input works best in Microsoft Edge or Chrome.
+        </div>
+      </section>
+
+      <aside class="surface voice-card">
+        <div class="card-heading">
+          <span class="heading-icon mint">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M4 10v4M16 6v12M20 9v6"/></svg>
+          </span>
+          <span><strong>Voice character</strong><small>How Nia sounds</small></span>
+        </div>
+
+        <div class="voice-preview">
+          <div class="mini-avatar"><span></span><i></i><i></i><i></i></div>
+          <div><strong id="voiceName">Ava</strong><small id="voiceDescription">Natural · warm</small></div>
+          <button class="tiny-icon" id="replayButton" aria-label="Replay last answer" disabled>
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8M20 3v5h-5"/></svg>
+          </button>
+        </div>
+
+        <fieldset class="segmented" id="voiceMode">
+          <legend>Voice</legend>
+          <label><input type="radio" name="voice" value="female" checked><span>Female</span></label>
+          <label><input type="radio" name="voice" value="male"><span>Male</span></label>
+          <label><input type="radio" name="voice" value="clone"><span>Clone</span></label>
+        </fieldset>
+
+        <div class="clone-panel" id="clonePanel" hidden>
+          <div class="consent-line">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            Use only a voice you have permission to clone.
+          </div>
+          <button class="sample-button" id="sampleButton">
+            <input id="sampleInput" type="file" accept="audio/wav,.wav" hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 21h14a2 2 0 0 0 2-2v-4M3 15v4a2 2 0 0 0 2 2"/></svg>
+            <span><strong id="sampleTitle">Add voice sample</strong><small id="sampleMeta">3–10 sec · mono WAV</small></span>
+          </button>
+        </div>
+
+        <div class="quality-row">
+          <span><strong>Voice fidelity</strong><small>Quality / speed balance</small></span>
+          <output id="qualityOutput">20</output>
+        </div>
+        <input class="range" id="qualityRange" type="range" min="1" max="40" value="20" aria-label="Voice fidelity">
+        <div class="range-labels"><span>Faster</span><span>Closer match</span></div>
+
+        <button class="settings-row" id="advancedButton">
+          <span class="heading-icon peach"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M14 5v4M4 17h2M10 17h10M6 15v4"/></svg></span>
+          <span><strong>Speech details</strong><small id="speechDetails">22.05 kHz · Linear PCM</small></span>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <span><i class="shield-dot"></i> Voice samples are sent only for this synthesis request</span>
+      <span>Magpie TTS Zeroshot · 16-bit mono WAV</span>
+    </footer>
+  </main>
+
+  <section class="error-console" id="errorConsole" role="alert" hidden>
+    <div class="error-console-heading">
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6 2.5 17a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg>
+        Last error
+      </span>
+      <div>
+        <button class="error-action" id="copyErrorButton" type="button">
+          <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          Copy error
+        </button>
+        <button class="error-close" id="closeErrorButton" type="button" aria-label="Dismiss error">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <pre id="errorText"></pre>
+  </section>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-heading">
+        <div><span>Voice settings</span><small>Fine-tune synthesis without leaving the conversation.</small></div>
+        <button class="icon-button" value="cancel" aria-label="Close settings">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="settings-grid">
+        <label class="field"><span>Sample rate</span><select id="sampleRate"><option value="22050">22.05 kHz · native</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></label>
+        <label class="field"><span>Encoding</span><select disabled><option>LINEAR_PCM · 16-bit</option></select></label>
+        <label class="field wide"><span>Custom pronunciation dictionary</span><textarea id="customDictionary" rows="3" maxlength="4000" placeholder="Optional pronunciation rules supported by your NIM deployment"></textarea></label>
+      </div>
+      <div class="dialog-actions">
+        <span>Changes apply to the next answer.</span>
+        <button class="filled-button" value="default">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="assertive"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
