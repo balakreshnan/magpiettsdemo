@@ -61,7 +61,7 @@
           <input id="contentInput" type="file" accept=".txt,.md,.pdf,.docx,.csv,.json" multiple hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
           <strong>Add reference</strong>
-          <span>PDF, DOCX or text · 10 MB</span>
+          <span>PDF, DOCX or text · up to 500 MB</span>
         </button>
 
         <div class="knowledge-empty" id="knowledgeEmpty">
@@ -121,12 +121,12 @@
           <span class="heading-icon mint">
             <svg viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M4 10v4M16 6v12M20 9v6"/></svg>
           </span>
-          <span><strong>Voice character</strong><small>How Nia sounds</small></span>
+          <span><strong>Magpie voice</strong><small>Built-in or your own voice</small></span>
         </div>
 
         <div class="voice-preview">
           <div class="mini-avatar"><span></span><i></i><i></i><i></i></div>
-          <div><strong id="voiceName">Ava</strong><small id="voiceDescription">Natural · warm</small></div>
+          <div><strong id="voiceName">Female</strong><small id="voiceDescription">Magpie built-in voice</small></div>
           <button class="tiny-icon" id="replayButton" aria-label="Replay last answer" disabled>
             <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8M20 3v5h-5"/></svg>
           </button>
@@ -136,7 +136,7 @@
           <legend>Voice</legend>
           <label><input type="radio" name="voice" value="female" checked><span>Female</span></label>
           <label><input type="radio" name="voice" value="male"><span>Male</span></label>
-          <label><input type="radio" name="voice" value="clone"><span>Clone</span></label>
+          <label><input type="radio" name="voice" value="clone"><span>My voice</span></label>
         </fieldset>
 
         <div class="clone-panel" id="clonePanel" hidden>
@@ -147,7 +147,7 @@
           <button class="sample-button" id="sampleButton">
             <input id="sampleInput" type="file" accept="audio/wav,.wav" hidden>
             <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 21h14a2 2 0 0 0 2-2v-4M3 15v4a2 2 0 0 0 2 2"/></svg>
-            <span><strong id="sampleTitle">Add voice sample</strong><small id="sampleMeta">3–10 sec · mono WAV</small></span>
+            <span><strong id="sampleTitle">Add voice sample</strong><small id="sampleMeta">3–10 sec · 16-bit mono WAV</small></span>
           </button>
         </div>
 
