@@ -65,7 +65,7 @@ class Settings:
     host: str
     port: int
     request_timeout_seconds: float
-    max_upload_bytes: int = 10 * 1024 * 1024
+    max_upload_bytes: int = 500 * 1024 * 1024
     max_prompt_bytes: int = 6 * 1024 * 1024
 
     @property
