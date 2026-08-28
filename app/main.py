@@ -80,7 +80,7 @@ async def add_knowledge(file: Annotated[UploadFile, File(...)]) -> dict[str, obj
 
     data = await file.read(settings.max_upload_bytes + 1)
     if len(data) > settings.max_upload_bytes:
-        raise HTTPException(413, "Reference files must be 10 MB or smaller.")
+        raise HTTPException(413, "Reference files must be 500 MB or smaller.")
     try:
         text = extract_text(file.filename or "reference", data)
         item = knowledge_store.add(Path(file.filename or "reference").name, text)
