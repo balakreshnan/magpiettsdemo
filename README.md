@@ -13,7 +13,7 @@ https://inference-api.nvidia.com/v1/audio/nvidia/magpie-tts-zeroshot/synthesize
 - Voice input with microphone mute and stop controls
 - Natural voice playback with mute, stop, and speaking animation
 - Visible processing stages, animated progress bar, and elapsed time
-- Eleven built-in Magpie Zeroshot voice choices
+- Two current Magpie Zeroshot built-in voices plus consented custom voice cloning
 - Multiple language options
 - Uploadable reference content for grounded responses
 - General-knowledge responses when no reference content is supplied
@@ -133,7 +133,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ## Using the application
 
 1. Allow microphone access when prompted.
-2. Choose a language and Magpie voice.
+2. Choose the built-in Female or Male Magpie voice, or select **My voice** and add a consented WAV sample.
 3. Optionally upload reference content.
 4. Press the microphone and speak naturally.
 5. Watch the progress indicator and elapsed time.
@@ -143,21 +143,23 @@ Uploaded content is used as grounding context. Without uploaded content, the kno
 
 ## Magpie Zeroshot voices
 
-| UI name | NVIDIA voice ID |
-| --- | --- |
-| Ava - Natural | `Magpie-ZeroShot.Female-1` |
-| Nora - Neutral | `Magpie-ZeroShot.Female-Neutral` |
-| Serena - Calm | `Magpie-ZeroShot.Female-Calm` |
-| Maya - Bright | `Magpie-ZeroShot.Female-Happy` |
-| Rhea - Intense | `Magpie-ZeroShot.Female-Angry` |
-| Elena - Concerned | `Magpie-ZeroShot.Female-Fearful` |
-| Liam - Natural | `Magpie-ZeroShot.Male-1` |
-| Noah - Neutral | `Magpie-ZeroShot.Male-Neutral` |
-| Kai - Calm | `Magpie-ZeroShot.Male-Calm` |
-| Marcus - Intense | `Magpie-ZeroShot.Male-Angry` |
-| Ethan - Concerned | `Magpie-ZeroShot.Male-Fearful` |
+| UI choice | NVIDIA voice ID | Audio prompt |
+| --- | --- | --- |
+| Female | `Magpie-ZeroShot-Multilingual.Female` | Not required |
+| Male | `Magpie-ZeroShot-Multilingual.Male` | Not required |
+| My voice | `Magpie-ZeroShot-Multilingual` | Required |
 
-See [NVIDIA's Magpie voice-cloning documentation](https://docs.nvidia.com/nim/speech/26.02.0/tts/voice-cloning.html) for model details.
+The earlier names such as Ava, Nora, and Liam were application display aliases for a legacy voice catalog; they were not NVIDIA voice names. The current UI intentionally exposes only the voice IDs documented for the current Magpie Zeroshot Multilingual model.
+
+### Add your own voice
+
+1. Select **My voice**.
+2. Upload a clear 16-bit mono WAV recording sampled at 22.05 kHz or higher.
+3. Keep the sample between 3 and 10 seconds, with one speaker and no music, overlapping speech, or long silence.
+4. Use only your own voice or a voice you have explicit permission to clone.
+5. Ask a question. The sample is sent as `audio_prompt` for that synthesis request and the backend selects `Magpie-ZeroShot-Multilingual`.
+
+A clean sample of roughly five seconds generally gives the model enough voice information without unnecessary silence. See [NVIDIA's current Magpie voice-cloning documentation](https://docs.nvidia.com/nim/speech/latest/tts/voice-cloning.html) for the authoritative model requirements.
 
 ## Application endpoints
 
