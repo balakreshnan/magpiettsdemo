@@ -317,9 +317,9 @@ function updateVoiceMode() {
   const voice = selectedVoice();
   ui.clonePanel.hidden = voice !== "clone";
   const labels = {
-    female: ["Ava", "Natural · warm"],
-    male: ["Miles", "Natural · grounded"],
-    clone: ["Your voice", state.voiceSample ? "Sample ready" : "Add a consented sample"],
+    female: ["Female", "Magpie built-in voice"],
+    male: ["Male", "Magpie built-in voice"],
+    clone: ["My voice", state.voiceSample ? "Custom sample ready" : "Add a consented WAV sample"],
   };
   [ui.voiceName.textContent, ui.voiceDescription.textContent] = labels[voice];
 }
@@ -397,17 +397,9 @@ updateVoiceMode();
   const progressTimers = new WeakMap();
   const thinkingPattern = /^Thinking about that(?:\.{3}|…)?$/i;
   const personas = [
-    ["Magpie-ZeroShot.Female-1", "Ava · Natural"],
-    ["Magpie-ZeroShot.Female-Neutral", "Nora · Neutral"],
-    ["Magpie-ZeroShot.Female-Calm", "Serena · Calm"],
-    ["Magpie-ZeroShot.Female-Happy", "Maya · Bright"],
-    ["Magpie-ZeroShot.Female-Angry", "Rhea · Intense"],
-    ["Magpie-ZeroShot.Female-Fearful", "Elena · Concerned"],
-    ["Magpie-ZeroShot.Male-1", "Liam · Natural"],
-    ["Magpie-ZeroShot.Male-Neutral", "Noah · Neutral"],
-    ["Magpie-ZeroShot.Male-Calm", "Kai · Calm"],
-    ["Magpie-ZeroShot.Male-Angry", "Marcus · Intense"],
-    ["Magpie-ZeroShot.Male-Fearful", "Ethan · Concerned"],
+    ["female", "Female · Built-in"],
+    ["male", "Male · Built-in"],
+    ["clone", "My voice · Custom clone"],
   ];
   let activePersonaVoice = personas[0][0];
   let pendingVoiceRequests = 0;
@@ -661,7 +653,7 @@ updateVoiceMode();
   function installPersonas() {
     const select = [...document.querySelectorAll("select")].find((candidate) =>
       /persona|voice/i.test(`${candidate.id} ${candidate.name}`) ||
-      [...candidate.options].some((option) => /^Ava(?:\s|$)/i.test(option.textContent.trim())),
+      [...candidate.options].some((option) => /^(?:Ava|Female)(?:\s|$)/i.test(option.textContent.trim())),
     );
     if (select) {
       if (select.dataset.magpiePersonas !== "true") {
@@ -690,8 +682,8 @@ updateVoiceMode();
     )].find((candidate) => {
       const text = candidate.textContent?.replace(/\s+/g, " ").trim() || "";
       const identity = `${candidate.id || ""} ${candidate.className || ""}`;
-      return candidate.children.length <= 6 && /\bAva\b/i.test(text) &&
-        (/Natural|warm/i.test(text) || /persona|voice/i.test(identity));
+      return candidate.children.length <= 6 && /\b(?:Ava|Female)\b/i.test(text) &&
+        (/Natural|warm|built-in/i.test(text) || /persona|voice/i.test(identity));
     });
     if (!customAnchor) return;
 
@@ -717,11 +709,13 @@ updateVoiceMode();
     customAnchor.classList.add("magpie-original-persona");
     pickerSelect.addEventListener("change", () => {
       activePersonaVoice = pickerSelect.value;
-      const selectedLabel = personas.find(([value]) => value === activePersonaVoice)?.[1];
-      const nameNode = [...customAnchor.querySelectorAll("*")].find(
-        (node) => node.children.length === 0 && /\bAva\b/i.test(node.textContent || ""),
+      const matchingVoiceMode = document.querySelector(
+        `input[name="voice"][value="${activePersonaVoice}"]`,
       );
-      if (nameNode && selectedLabel) nameNode.textContent = selectedLabel.split(" · ")[0];
+      if (matchingVoiceMode) {
+        matchingVoiceMode.checked = true;
+        matchingVoiceMode.dispatchEvent(new Event("change", { bubbles: true }));
+      }
     });
   }
 
@@ -882,16 +876,13 @@ updateVoiceMode();
   }
 
   function installProgressObserver() {
-    installPersonaStyles();
     installProcessingStyles();
-    installPersonas();
     installPersonaRequestBinding();
     installAudioState();
     setMicrophoneState("idle");
     clearCredentialPreflightWarning();
     scanForProgress();
     new MutationObserver(() => {
-      installPersonas();
       clearCredentialPreflightWarning();
       scanForProgress();
     }).observe(document.body, {
